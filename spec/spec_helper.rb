@@ -1,3 +1,4 @@
-$: << File.expand_path(File.join(File.dirname(__FILE__), '..','lib'))
+# frozen_string_literal: true
 
 require 'rspec'
+require 'slashjoin'
