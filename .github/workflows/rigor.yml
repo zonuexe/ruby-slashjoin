@@ -1,0 +1,14 @@
+name: rigor
+
+on: [push, pull_request]
+
+jobs:
+  rigor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.0"
+      - run: gem install rigortype -v "0.5.0"
+      - run: rigor check --format github
