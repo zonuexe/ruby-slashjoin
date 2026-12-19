@@ -1,29 +1,70 @@
 # Slashjoin
 
-TODO: Write a gem description
+Adds `String#/` and `URI::Generic#/` via Ruby Refinements to join file or URI paths, inspired by MortScript's `\` operator.
 
 ## Installation
 
 Add this line to your application's Gemfile:
 
-    gem 'slashjoin'
+```ruby
+gem 'slashjoin'
+```
 
 And then execute:
 
-    $ bundle
+```sh
+bundle install
+```
 
 Or install it yourself as:
 
-    $ gem install slashjoin
+```sh
+gem install slashjoin
+```
 
 ## Usage
 
-TODO: Write usage instructions here
+Enable the refinements with `using Slashjoin`:
 
-## Contributing
+```ruby
+require 'slashjoin'
 
-1. Fork it
-2. Create your feature branch (`git checkout -b my-new-feature`)
-3. Commit your changes (`git commit -am 'Add some feature'`)
-4. Push to the branch (`git push origin my-new-feature`)
-5. Create new Pull Request
+using Slashjoin
+
+'/home' / 'megurine'
+# => "/home/megurine"
+
+'https://github.com/' / 'zonuexe/' / 'ruby-slashjoin'
+# => #<URI::HTTPS https://github.com/zonuexe/ruby-slashjoin>
+```
+
+If you want file path joining to return a `Pathname` instead of a `String`, use `Slashjoin::Pathname`:
+
+```ruby
+require 'slashjoin'
+
+using Slashjoin::Pathname
+
+'/home' / 'megurine'
+# => #<Pathname:/home/megurine>
+
+'https://github.com/' / 'zonuexe/' / 'ruby-slashjoin'
+# => #<URI::HTTPS https://github.com/zonuexe/ruby-slashjoin>
+```
+
+> **Note:** Since `Slashjoin` relies on `URI.join`, segments without a trailing slash behave according to RFC 3986 / `URI.join` semantics. See [FAQ.ja.md](FAQ.ja.md) for details.
+
+## Requirements
+
+- Ruby >= 3.2.0
+
+## Development
+
+```sh
+bundle install
+bundle exec rake
+```
+
+## License
+
+This gem is available under the **WTFPL**. See [LICENSE](LICENSE).
